@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Winter Theme Palette */
+  --font-body: 'Outfit', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  /* Snow White & Ice Blue Base */
+  --background: 210 20% 98%;
+  --foreground: 220 40% 20%;
+
+  /* Crisp Winter Blue */
+  --primary: 215 50% 45%;
+  --primary-foreground: 210 40% 98%;
+
+  /* Frosty Secondary */
+  --secondary: 210 30% 90%;
+  --secondary-foreground: 220 40% 20%;
+
+  /* Muted Accents */
+  --muted: 210 20% 94%;
+  --muted-foreground: 215 20% 50%;
+
+  /* Deep Ice Accent */
+  --accent: 200 60% 85%;
+  --accent-foreground: 215 50% 30%;
+
+  /* Alert Colors */
+  --destructive: 0 70% 60%;
+  --destructive-foreground: 210 40% 98%;
+
+  /* Borders & Inputs */
+  --border: 215 20% 90%;
+  --input: 215 20% 90%;
+  --ring: 215 50% 45%;
+
+  /* Cards */
+  --card: 0 0% 100%;
+  --card-foreground: 220 40% 20%;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl;
+  }
+}
